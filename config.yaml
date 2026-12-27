@@ -1,5 +1,5 @@
 # steam-server-watcher configuration
-# --------------------------------
+# ----------------------------------
 # NOTE: Replace the App IDs below with the Steam App IDs of the dedicated
 # servers you actually run. The IDs shown are real dedicated-server apps
 # used only as examples.
@@ -46,3 +46,20 @@ apps:
     poll_interval: 600   # override the global 300s for this app only
     install_timeout: 600 # override the global 300s for this app only
     containers: []       # empty list = log-only, no restart
+
+  # 4) The same app as example 1, monitored on a SECOND, password-protected
+  #    beta branch. Each app/branch pair is watched independently (own state
+  #    file, own containers). Set the branch's beta password with
+  #    `beta_password` (`password` is accepted as an alias; if both are set
+  #    they must match). The password is passed to SteamCMD via a temporary
+  #    0600 runscript file that is deleted immediately after the run, so it
+  #    never appears in process arguments or logs (debug logs show
+  #    `-betapassword ***`).
+  #    Notes: quote numeric passwords in YAML, and empty/whitespace-only
+  #    values are treated as "no password".
+  #    (Example branch/password — replace with your own.)
+  - app_id: 2089300
+    branch: my-private-beta
+    beta_password: "replace-me-with-your-beta-password"
+    containers:
+      - icarus-server-beta
